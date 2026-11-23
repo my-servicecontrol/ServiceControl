@@ -430,7 +430,10 @@ function myFunction(reset = false) {
         let tds = tr[i].getElementsByTagName("td");
         let show = false;
         for (let j = 0; j < tds.length; j++) {
-          if (tds[j] && tds[j].innerHTML.toUpperCase().indexOf(filterUpper) > -1) {
+          if (
+            tds[j] &&
+            tds[j].innerHTML.toUpperCase().indexOf(filterUpper) > -1
+          ) {
             show = true;
             break;
           }
@@ -495,26 +498,43 @@ function tasksTable(searchFilter = "") {
 
   const th = `<tr class="border-bottom border-info">${thContent}</tr>`;
 
-  const tz = typeof userTimeZone !== "undefined" && userTimeZone ? userTimeZone : "Europe/Kiev";
+  const tz =
+    typeof userTimeZone !== "undefined" && userTimeZone
+      ? userTimeZone
+      : "Europe/Kiev";
   const nowTzStr = new Intl.DateTimeFormat("en-CA", {
-    timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    timeZone: tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
   }).format(new Date());
 
   const cleanNowStr = nowTzStr.replace(",", "").replace(/\//g, "-");
-  const [todayDateStr, todayTimeStr] = cleanNowStr.split(" "); 
-  const currentFullTimestamp = new Date(`${todayDateStr}T${todayTimeStr}`).getTime();
+  const [todayDateStr, todayTimeStr] = cleanNowStr.split(" ");
+  const currentFullTimestamp = new Date(
+    `${todayDateStr}T${todayTimeStr}`,
+  ).getTime();
   const todayYmd = todayDateStr;
 
   let proposalsToActivate = [];
   let collectedCount = 0;
   const MAX_DISPLAY_ROWS = 100;
 
-  const isGlobalSearch = typeof searchFilter === "string" && searchFilter.trim() !== "";
+  const isGlobalSearch =
+    typeof searchFilter === "string" && searchFilter.trim() !== "";
   const filterLower = searchFilter.toLowerCase();
 
   let globalSearchResults = [];
-  let arrRecord = [], arrKey = [], arrWork = [], arrProp = [], arrOverdue = [], arrPause = [];
+  let arrRecord = [],
+    arrKey = [],
+    arrWork = [],
+    arrProp = [],
+    arrOverdue = [],
+    arrPause = [];
 
   for (let i = data.Tf.length - 1; i >= 0; i--) {
     if (collectedCount >= MAX_DISPLAY_ROWS) break;
@@ -540,11 +560,14 @@ function tasksTable(searchFilter = "") {
       if (!found) continue;
     } else {
       const isCurrentStatus =
-        (Array.isArray(uStatus) ? uStatus.includes(status) : status == uStatus) &&
-        own == sName;
+        (Array.isArray(uStatus)
+          ? uStatus.includes(status)
+          : status == uStatus) && own == sName;
       const isProposalInWork =
         status == "пропозиція" &&
-        (Array.isArray(uStatus) ? uStatus.includes("в роботі") : uStatus == "в роботі") &&
+        (Array.isArray(uStatus)
+          ? uStatus.includes("в роботі")
+          : uStatus == "в роботі") &&
         own == sName;
 
       if (!isCurrentStatus && !isProposalInWork) continue;
@@ -557,9 +580,11 @@ function tasksTable(searchFilter = "") {
     const currentState = status === "в роботі" ? parseInt(state) : 0;
     const hasNote = noteText && noteText.trim().length > 0;
     const canEdit = ["в роботі", "пропозиція", "чернетка"].includes(status);
+    const rawCarVal = String(getVal(i, 20) || "").trim();
+    const carDisplayVal = rawCarVal || String(noteText || "").trim();
 
-    const rawDateI = getValF(i, 5); 
-    const rawTimeJ = getValF(i, 6); 
+    const rawDateI = getValF(i, 5);
+    const rawTimeJ = getValF(i, 6);
 
     let visitYmd = "";
     let visitTime = "00:00";
@@ -570,7 +595,10 @@ function tasksTable(searchFilter = "") {
     if (rawDateI && String(rawDateI).trim() !== "") {
       hasVisitDateTime = true;
       const dateStr = String(rawDateI).trim();
-      visitTime = rawTimeJ && String(rawTimeJ).trim() !== "" ? String(rawTimeJ).trim() : "00:00";
+      visitTime =
+        rawTimeJ && String(rawTimeJ).trim() !== ""
+          ? String(rawTimeJ).trim()
+          : "00:00";
 
       const parts = dateStr.split(".");
       if (parts.length === 3) {
@@ -586,13 +614,15 @@ function tasksTable(searchFilter = "") {
     }
 
     if (!formattedDateTime || isNaN(visitFullTimestamp)) {
-      const fbDate = getValF(i, 0); 
-      const fbTime = getValF(i, 1); 
+      const fbDate = getValF(i, 0);
+      const fbTime = getValF(i, 1);
       formattedDateTime = `${fbDate} ${fbTime}`;
 
       const parsedFb = new Date(getVal(i, 0));
       visitFullTimestamp = !isNaN(parsedFb.getTime()) ? parsedFb.getTime() : 0;
-      visitYmd = !isNaN(parsedFb.getTime()) ? parsedFb.toISOString().split("T")[0] : "";
+      visitYmd = !isNaN(parsedFb.getTime())
+        ? parsedFb.toISOString().split("T")[0]
+        : "";
     }
 
     if (!isGlobalSearch) {
@@ -620,12 +650,22 @@ function tasksTable(searchFilter = "") {
       cellClass = "text-danger";
     }
 
-    let rowClass = "", rowTitle = "";
+    let rowClass = "",
+      rowTitle = "";
     if (status === "в роботі" || status === "чернетка") {
-      if (currentState === 1) { rowClass = "table-warning"; rowTitle = t("stateImportant"); }
-      else if (currentState === 2) { rowClass = "table-danger"; rowTitle = t("stateOverdue"); }
-      else if (currentState === 3) { rowClass = "table-info"; rowTitle = t("statePause"); }
-      else { rowClass = "table-success"; rowTitle = t("statusInWork"); }
+      if (currentState === 1) {
+        rowClass = "table-warning";
+        rowTitle = t("stateImportant");
+      } else if (currentState === 2) {
+        rowClass = "table-danger";
+        rowTitle = t("stateOverdue");
+      } else if (currentState === 3) {
+        rowClass = "table-info";
+        rowTitle = t("statePause");
+      } else {
+        rowClass = "table-success";
+        rowTitle = t("statusInWork");
+      }
     } else if (status === "пропозиція") {
       rowTitle = t("statusProposal");
     }
@@ -648,14 +688,18 @@ function tasksTable(searchFilter = "") {
 
     const contact = getVal(i, 26);
     const linkColor = (
-      Array.isArray(uStatus) ? uStatus.includes("в архів") : uStatus === "в архів"
-    ) ? "link-secondary" : "link-dark";
+      Array.isArray(uStatus)
+        ? uStatus.includes("в архів")
+        : uStatus === "в архів"
+    )
+      ? "link-secondary"
+      : "link-dark";
 
     const rowHTML = `<tr class="${rowClass}" title="${rowTitle}" name="${i}">
         <td class="text-nowrap"><button class="send-button link-badge ${cellClass}" name="${i}">${visitNum}</button></td>
         <td class="text-nowrap ${cellClass}">${formattedDateTime}</td>
         <td class="text-truncate ${cellClass}" style="max-width: 70px;">${getVal(i, 13)}</td>
-        <td class="text-truncate ${cellClass}" style="max-width: 170px;">${getVal(i, 20)}</td>
+        <td class="text-truncate ${cellClass}" style="max-width: 170px;">${carDisplayVal}</td>
         ${
           !isLimitedView
             ? `<td class="text-truncate ${cellClass}" style="max-width: 170px;">${getVal(i, 25)}</td><td class="text-truncate" style="max-width: 100px;"><a href="tel:+${contact}" class="${linkColor} ${cellClass}">${contact}</a></td>`
@@ -713,7 +757,12 @@ function tasksTable(searchFilter = "") {
 
   tasksDiv.innerHTML = `<table id="myTable" class="table table-hover table-sm"><thead>${th}</thead><tbody>${finalRowsHTML}</tbody></table>`;
 
-  if (!isGlobalSearch && proposalsToActivate.length > 0 && typeof myApp !== "undefined" && myApp) {
+  if (
+    !isGlobalSearch &&
+    proposalsToActivate.length > 0 &&
+    typeof myApp !== "undefined" &&
+    myApp
+  ) {
     setTimeout(() => {
       const body = new URLSearchParams({
         action: "promoteTodayProposals",
@@ -727,9 +776,9 @@ function tasksTable(searchFilter = "") {
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body,
       })
-      .then((response) => response.json())
-      .then((result) => console.log("Автоперевод выполнен: ", result))
-      .catch((err) => console.error("Ошибка автоперевода: ", err));
+        .then((response) => response.json())
+        .then((result) => console.log("Автоперевод выполнен: ", result))
+        .catch((err) => console.error("Ошибка автоперевода: ", err));
     }, 100);
   }
 }
