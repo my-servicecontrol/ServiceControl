@@ -747,12 +747,12 @@ function tasksTable(searchFilter = "") {
     arrPause.sort(sortByTime);
 
     finalRowsHTML =
-      arrRecord.map((r) => r.html).join("") +
       arrKey.map((r) => r.html).join("") +
+      arrRecord.map((r) => r.html).join("") +
       arrWork.map((r) => r.html).join("") +
+      arrPause.map((r) => r.html).join("") +
       arrProp.map((r) => r.html).join("") +
-      arrOverdue.map((r) => r.html).join("") +
-      arrPause.map((r) => r.html).join("");
+      arrOverdue.map((r) => r.html).join("");
   }
 
   tasksDiv.innerHTML = `<table id="myTable" class="table table-hover table-sm"><thead>${th}</thead><tbody>${finalRowsHTML}</tbody></table>`;
