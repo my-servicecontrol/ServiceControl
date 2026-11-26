@@ -581,7 +581,13 @@ function tasksTable(searchFilter = "") {
     const hasNote = noteText && noteText.trim().length > 0;
     const canEdit = ["в роботі", "пропозиція", "чернетка"].includes(status);
     const rawCarVal = String(getVal(i, 20) || "").trim();
-    const carDisplayVal = rawCarVal || String(noteText || "").trim();
+    // Колонка AA (4-я секция -> индекс 3 после разделения по "||"; при необходимости скорректируйте индекс колонки)
+    const rawMasterNoteAa = String(getVal(i, 23) || "");
+    const masterNoteParts = rawMasterNoteAa.split("||");
+    const masterNoteVal = String(masterNoteParts[3] || "").trim();
+
+    const carDisplayVal =
+      rawCarVal || masterNoteVal || String(noteText || "").trim();
 
     const rawDateI = getValF(i, 5);
     const rawTimeJ = getValF(i, 6);
