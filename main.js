@@ -547,7 +547,7 @@ function tasksTable(searchFilter = "") {
     const own = getVal(i, 24);
 
     if (isGlobalSearch) {
-      const excludedColumns = [2, 36]; // Исключаем колонки F (2) и AN (36)
+      const excludedColumns = [2, 22, 23, 24, 36, 39]; // Исключаем колонки F (2) Z (22) AA (23) AB (24) AN (36) AQ (39)
       let found = false;
       for (let c = 0; c < tfRow.c.length; c++) {
         if (excludedColumns.includes(c)) continue;
