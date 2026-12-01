@@ -587,7 +587,7 @@ function tasksTable(searchFilter = "") {
     const masterNoteVal = String(masterNoteParts[3] || "").trim();
 
     const carDisplayVal =
-      rawCarVal || masterNoteVal || String(noteText || "").trim();
+      rawCarVal || String(noteText || "").trim() || masterNoteVal;
 
     const rawDateI = getValF(i, 5);
     const rawTimeJ = getValF(i, 6);
