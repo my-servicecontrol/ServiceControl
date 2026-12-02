@@ -3448,20 +3448,18 @@ function switchToInput(td, colIndex, saveCallback = saveChanges) {
       if (selected) {
         const tr = td.closest("tr");
         const cells = tr.querySelectorAll("td");
-        const templateExecutor = selected.executor || "";
-        const validatedExecutor = templateExecutor.includes("__")
-          ? ""
-          : templateExecutor;
+        //const templateExecutor = selected.executor || "";
+        //const validatedExecutor = templateExecutor.includes("__") ? "" : templateExecutor;
         if (price) {
           const fields = [
-            { index: 2, val: selected.quantity },
+            //{ index: 2, val: selected.quantity },
             { index: 3, val: selected.servicePrice },
             { index: 4, val: selected.itemPrice },
-            { index: 5, val: selected.quantity2 },
-            { index: 6, val: selected.article },
-            { index: 7, val: selected.costPrice },
-            { index: 8, val: selected.qTime },
-            { index: 9, val: validatedExecutor },
+            //{ index: 5, val: selected.quantity2 },
+            //{ index: 6, val: selected.article },
+            //{ index: 7, val: selected.costPrice },
+            //{ index: 8, val: selected.qTime },
+            //{ index: 9, val: validatedExecutor },
             { index: 10, val: selected.normSalary },
           ];
 
