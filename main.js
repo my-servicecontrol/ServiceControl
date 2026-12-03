@@ -584,10 +584,11 @@ function tasksTable(searchFilter = "") {
     // Колонка AA (4-я секция -> индекс 3 после разделения по "||"; при необходимости скорректируйте индекс колонки)
     const rawMasterNoteAa = String(getVal(i, 23) || "");
     const masterNoteParts = rawMasterNoteAa.split("||");
+    const managerNoteVal = String(masterNoteParts[1] || "").trim();
     const masterNoteVal = String(masterNoteParts[3] || "").trim();
 
     const carDisplayVal =
-      rawCarVal || String(noteText || "").trim() || masterNoteVal;
+      rawCarVal || String(noteText || "").trim() || managerNoteVal || masterNoteVal;
 
     const rawDateI = getValF(i, 5);
     const rawTimeJ = getValF(i, 6);
